@@ -304,6 +304,20 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  .inspecting .lensBadge .ico{width:14px;height:14px}
 }
 
+/* Keep the board centered and the controls directly beneath it on larger displays. */
+@media (min-width:800px) and (min-height:581px){
+ #puzzlePage{width:min(94vw,clamp(324px,calc((100svh - 135px)*.614),540px));display:flex;flex-direction:column}
+ #puzzlePage header{display:contents}
+ #puzzlePage h1{text-align:center;font-size:clamp(23px,3.75svh,33px);margin:8px 0 12px}
+ #play{display:block}
+ .headActions{order:4;justify-content:space-between;gap:3px;margin-top:9px}
+ #phoneHint{display:flex;font:800 15px Nunito,sans-serif;border:1px solid #766044;border-radius:8px;color:var(--gold);width:auto;padding:0 12px}
+ #phoneHint.hintActive{background:var(--gold);color:#30271a}
+ .headActions:has(#elapsed:not([hidden])) #inspectLabel{display:none}
+ #inspectHelp{order:4;margin:9px 0 0}
+ #puzzlePage:has(#inspectHelp:not([hidden])) .headActions{display:none}
+}
+
 /* Keep all four columns and their clue coordinates when the phone rotates. */
 @media (max-width:799px), (orientation:landscape) and (max-height:580px) {
   :root {
@@ -419,20 +433,18 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  background:radial-gradient(ellipse at 52% 45%,#285748 0,#163e38 31%,#0b292a 68%,#071e22 100%);color:#ffecbd}
 #giftIntro .postSky{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);pointer-events:none;animation:postSnowfall 11s ease-in-out infinite alternate}
 #giftIntro .postStage{position:relative;width:min(81vw,65svh,490px);aspect-ratio:5/3;container-type:inline-size}
-#giftIntro .postMail{position:absolute;inset:0;transform:translateY(-4cqw) rotate(-3deg);transition:transform 1s cubic-bezier(.22,.74,.22,1) .05s;perspective:280cqw}
-#giftIntro .postGarland,#giftIntro .postPocket,#giftIntro .postBack,#giftIntro .postHinge,#giftIntro .postScript,
+#giftIntro .postMail{position:absolute;inset:0;transform:translateY(-4cqw);transition:transform 1s cubic-bezier(.22,.74,.22,1) .05s;perspective:280cqw}
+#giftIntro .postPocket,#giftIntro .postBack,#giftIntro .postHinge,#giftIntro .postScript,
 #giftIntro #unseal,#giftIntro .postOutside,#giftIntro .postInside{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#giftIntro .postGarland{filter:drop-shadow(0 3px 5px #071b2277)}
-#giftIntro .postBack{background:linear-gradient(to bottom,#701d2f,#4f152a);box-shadow:0 6cqw 10cqw -3cqw #0009,0 1.8cqw 3cqw #14091761;border-radius:1.55cqw}
+#giftIntro .postBack{background:linear-gradient(to bottom,#701d2f,#4f152a);box-shadow:0 3cqw 7cqw -2cqw #0007;border-radius:1.55cqw}
 #giftIntro .postHinge{height:34.8cqw;z-index:4;transform-style:preserve-3d;transform-origin:50% 0;transform:rotateX(0);transition:transform .73s cubic-bezier(.55,.1,.15,.97),z-index 0s .32s}
 #giftIntro .postOutside,#giftIntro .postInside{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 #giftIntro .postOutside{filter:drop-shadow(0 .9cqw .7cqw #4e001c55)}
 #giftIntro .postInside{transform:rotateX(180deg) scaleY(-1)}
-#giftIntro .postSeal{filter:drop-shadow(0 3px 2px #48152ca1)}
 #giftIntro .postPocket{overflow:hidden;border-radius:1.55cqw;z-index:3}
-#giftIntro .postScript{top:39.7cqw;left:20.5%;width:59%;height:auto;transform:rotate(-3deg);filter:drop-shadow(0 1px 1px #54142455);z-index:5}
+#giftIntro .postScript{top:39cqw;left:24%;width:52%;height:auto;transform:rotate(-3deg);filter:drop-shadow(0 1px 1px #54142455);z-index:5}
 #giftIntro #unseal{z-index:6;pointer-events:auto;border-radius:1.55cqw;outline-offset:6px}
-#giftIntro .postPrompt{position:absolute;top:calc(100% + 15cqw);left:50%;display:flex;align-items:center;justify-content:center;gap:13px;white-space:nowrap;font:700 clamp(14px,3.9cqw,18px)/1.1 Nunito,sans-serif;letter-spacing:.04em;transform:translate(-50%,-50%) rotate(3deg);text-shadow:0 1px 5px #031d20}
+#giftIntro .postPrompt{position:absolute;top:calc(100% + 15cqw);left:50%;display:flex;align-items:center;justify-content:center;gap:13px;white-space:nowrap;font:700 clamp(14px,3.9cqw,18px)/1.1 Nunito,sans-serif;letter-spacing:.04em;transform:translate(-50%,-50%);text-shadow:0 1px 5px #031d20}
 #giftIntro .postPrompt::before,#giftIntro .postPrompt::after{content:"";height:1px;width:9cqw;background:linear-gradient(90deg,transparent,#e8c98d)}
 #giftIntro .postPrompt::after{transform:rotate(180deg)}
 #giftIntro.unwrapped .postHinge{transform:rotateX(180deg);z-index:1}
@@ -443,9 +455,8 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  border-radius:1.15cqw;box-shadow:0 .5cqw 3cqw #420a2044;transform:translateY(0);
  visibility:hidden;clip-path:inset(0 0 11cqw);transition:visibility 0s .3s,transform .92s cubic-bezier(.2,.8,.16,1) .39s,clip-path 0s .65s}
 #giftIntro.unwrapped #giftNote{visibility:visible;clip-path:inset(-5cqw);transform:translateY(-60cqw)}
-#giftIntro #giftNote::before{content:"";position:absolute;inset:2cqw;z-index:-1;border:1px solid #be984f96;outline:1px solid #bc9c5747;outline-offset:.75cqw;border-radius:.6cqw}
-#giftIntro .postHolly{height:8cqw;width:40cqw;margin:5.5cqw auto 1.5cqw}
-#giftIntro h2{font:italic 700 8.4cqw/1.18 Georgia,'Times New Roman',serif;letter-spacing:-.045em;color:#992e39;margin:0}
+#giftIntro #giftNote::before{content:"";position:absolute;inset:2cqw;z-index:-1;border:1px solid #be984f96;border-radius:.6cqw}
+#giftIntro h2{font:italic 700 8.4cqw/1.18 Georgia,'Times New Roman',serif;letter-spacing:-.045em;color:#992e39;margin:12cqw 0 0}
 #giftIntro p{font:700 4.7cqw/1.24 Nunito,sans-serif;width:56cqw;margin:2.2cqw auto 4.4cqw;text-wrap:balance}
 #giftIntro #enterPuzzle{background:#1b5041;color:#fff7e2;border-radius:30px;font:800 clamp(14px,4.25cqw,19px)/1 Nunito,sans-serif;min-height:clamp(42px,12cqw,56px);padding:0 6cqw;display:flex;align-items:center;justify-content:center;gap:2cqw;box-shadow:0 .8cqw 1.8cqw #16312230,inset 0 -2px 0 #00281c5e;transition:transform .2s,background .2s}
 #giftIntro #enterPuzzle .ico{width:1em;height:1em;stroke-width:2.5}
@@ -457,12 +468,12 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  #giftIntro:not(.unwrapped) .postMail{animation:postFloat 4.6s ease-in-out infinite}
 }
 @media (hover:hover){
- #giftIntro:not(.unwrapped) .postMail:has(#unseal:hover){transform:translateY(-5cqw) rotate(-1deg)}
+ #giftIntro:not(.unwrapped) .postMail:has(#unseal:hover){transform:translateY(-5cqw)}
  #giftIntro #enterPuzzle:hover{background:#21634f;transform:translateY(-2px)}
 }
 @media (max-height:470px) and (orientation:landscape){
  #giftIntro .postStage{width:min(70vw,92svh,398px)}
- #giftIntro:not(.unwrapped) .postMail{transform:translateY(-5cqw) rotate(-3deg)}
+ #giftIntro:not(.unwrapped) .postMail{transform:translateY(-5cqw)}
  #giftIntro.unwrapped .postMail{transform:translateY(40cqw)}
  #giftIntro .postPrompt{top:calc(100% + 12cqw)}
 }
@@ -487,6 +498,8 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  #favorite{margin:9px 0 14px}
  #wordHint{margin-top:9px}
 }
+
+#giftIntro:has(#questionCard[hidden]) .postSky{opacity:.22;animation:none}
 </style>
 </head>
 <body>
@@ -531,36 +544,7 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
     </g>
     <g color="#fbe09a"><use href="#postStar" transform="translate(49 72) scale(.49)"/><use href="#postStar" transform="translate(138 167) scale(.42)"/><use href="#postStar" transform="translate(263 212) scale(.32)"/></g>
    </pattern>
-   <linearGradient id="postFront" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ca5053"/><stop offset=".5" stop-color="#b82d44"/><stop offset="1" stop-color="#861c36"/></linearGradient>
-   <linearGradient id="postLid" x1=".14" y1="0" x2=".75" y2="1"><stop stop-color="#db5661"/><stop offset=".55" stop-color="#c63b4d"/><stop offset="1" stop-color="#aa263c"/></linearGradient>
-   <linearGradient id="postGold" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="#fab976"/><stop offset=".37" stop-color="#fff1be"/><stop offset=".61" stop-color="#e5a352"/><stop offset="1" stop-color="#ffe3a0"/></linearGradient>
-   <linearGradient id="postWax" x1=".3" y1="0" x2=".65" y2="1"><stop stop-color="#fff2ba"/><stop offset=".28" stop-color="#f8cd77"/><stop offset=".5" stop-color="#d99b44"/><stop offset=".8" stop-color="#bd792f"/><stop offset="1" stop-color="#995423"/></linearGradient>
-   <pattern id="postLining" width="22" height="22" patternUnits="userSpaceOnUse"><path fill="none" d="M0 11L11 0 22 11 11 22Z" stroke="#efb175" opacity=".32"/><circle cx="11" cy="11" r="1.3" fill="#efb175"/></pattern>
    <path id="postFold" d="M0 0H500L267 162Q250 174 233 162Z"/>
-   <g id="postLeaf">
-    <path d="M0 0Q12-19 36-11Q27 4 0 0" fill="currentColor"/>
-    <path d="M0 0Q19-8 30-10" fill="none" stroke="#ffdc8a" opacity=".58"/>
-   </g>
-   <g id="postTwig">
-    <path d="M0 0Q12-55 90-95" fill="none" stroke="#d9a857" stroke-width="2" stroke-linecap="round"/>
-    <g color="#538171">
-     <use href="#postLeaf" transform="translate(10 -27) rotate(-78)"/>
-     <use href="#postLeaf" transform="translate(30 -50) rotate(-65) scale(.93)"/>
-     <use href="#postLeaf" transform="translate(58 -75) rotate(-53) scale(.82)"/>
-     <use href="#postLeaf" transform="translate(82 -91) rotate(-14) scale(.8)"/>
-    </g>
-    <g color="#78a184">
-     <use href="#postLeaf" transform="translate(17 -33) rotate(12)"/>
-     <use href="#postLeaf" transform="translate(42 -62) rotate(14) scale(.95)"/>
-     <use href="#postLeaf" transform="translate(69 -82) rotate(17) scale(.7)"/>
-    </g>
-    <g fill="#c74645" stroke="#e47962" stroke-width=".6"><circle cx="56" cy="-45" r="6"/><circle cx="45" cy="-44" r="5.5"/><circle cx="52" cy="-35" r="5"/></g>
-    <path d="M54-47h1m-12 1h1m6 9h1" stroke="#ffe3a7" stroke-linecap="round" stroke-width="2"/>
-   </g>
-   <g id="postSprig" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round">
-    <path d="M0 0Q26-10 53-43M14-7Q23-11 20-23Q11-18 14-7ZM27-17Q37-26 32-35Q24-30 27-17ZM39-28Q46-36 44-44Q37-41 39-28ZM48-37Q61-43 60-54Q51-51 48-37ZM13-7Q28-10 34-4Q21 3 13-7ZM30-19Q43-21 49-16Q42-11 30-19ZM42-30Q54-34 60-27Q49-23 42-30Z"/>
-    <circle cx="5" cy="-12" r="2.4"/><circle cx="26" cy="-26" r="1.4"/><circle cx="39" cy="-7" r="2"/>
-   </g>
   </defs>
   <rect width="100%" height="100%" fill="url(#postSnow)" opacity=".58"/>
  </svg>
@@ -577,59 +561,28 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  </div>
  <div class="postStage" id="mailStage" hidden>
   <div class="postMail">
-   <svg class="postGarland" viewBox="0 0 500 300" aria-hidden="true">
-    <use href="#postTwig" transform="translate(390 26) rotate(-22)"/>
-    <use href="#postTwig" transform="translate(419 28) rotate(16) scale(.87)"/>
-    <use href="#postTwig" transform="translate(89 267) rotate(158)"/>
-    <use href="#postTwig" transform="translate(77 260) rotate(201) scale(.92)"/>
-    <g color="#ffdb8a">
-     <use href="#postStar" transform="translate(3 -50) scale(1.3)"/><use href="#postStar" transform="translate(30 -70) scale(.55)"/>
-     <use href="#postStar" transform="translate(-34 76) scale(.66)"/><use href="#postStar" transform="translate(527 228) scale(1.06)"/>
-     <use href="#postStar" transform="translate(455 351) scale(1.25)"/><use href="#postStar" transform="translate(476 330) scale(.55)"/>
-    </g>
-   </svg>
    <div class="postBack" aria-hidden="true"></div>
    <div class="postHinge" aria-hidden="true">
     <svg class="postOutside" viewBox="0 0 500 174">
-     <use href="#postFold" fill="url(#postLid)"/>
+     <use href="#postFold" fill="#bf4350"/>
      <path d="M1 1 233 162Q250 174 267 162L499 1" fill="none" stroke="#f77b75" stroke-width="2"/>
-     <path d="M18 2 235 152Q250 163 265 152L482 2" fill="none" stroke="url(#postGold)" stroke-width="1.5"/>
-     <path d="M31 2 235 143Q250 154 265 143L469 2" fill="none" stroke="#ffd498" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="1 6" opacity=".77"/>
-     <g transform="translate(250 150)" class="postSeal">
-      <path d="M-1-43Q8-44 16-39C26-36 31-37 35-26Q45-18 43-4Q47 6 39 19Q37 32 23 36Q14 46 1 43Q-15 47-22 38Q-36 34-37 23Q-48 9-43-4Q-45-17-36-25Q-30-37-18-38Q-10-45-1-43Z" fill="url(#postWax)" stroke="#ffc86c" stroke-width="1.6"/>
-      <circle r="36" fill="#ffdb87" stroke="#a96125" stroke-width="1.5"/>
-      <circle cy="1" r="33" fill="url(#postWax)" stroke="#ca843c" stroke-width="2"/>
-      <circle r="29.5" fill="none" stroke="#ffe6a2" stroke-width="1.7" stroke-dasharray=".6 4.7" stroke-linecap="round"/>
-      <path d="M0 20C-6 14-21 5-21-5C-21-18-7-20 0-9C7-20 21-18 21-5C21 5 6 14 0 20Z" fill="#a65b24" stroke="#92501d" stroke-width="1.8"/>
-      <path d="M0 16C-5 11-19 2-19-7C-19-18-7-19 0-7C7-19 19-18 19-7C19 2 5 11 0 16Z" fill="url(#postGold)"/>
-     </g>
     </svg>
     <svg class="postInside" viewBox="0 0 500 174">
      <use href="#postFold" fill="#7b192e"/>
-     <use href="#postFold" fill="url(#postLining)"/>
     </svg>
    </div>
    <div id="giftNote" aria-hidden="true">
-    <svg class="postHolly" viewBox="0 0 210 42" aria-hidden="true">
-     <path d="M0 21H67M143 21H210" stroke="#bb8b40" stroke-width="1.5"/>
-     <use href="#holly" x="79" width="52" height="42"/>
-     <g color="#b88c40"><use href="#postStar" transform="translate(69 21) scale(.53)"/><use href="#postStar" transform="translate(141 21) scale(.53)"/></g>
-    </svg>
     <h2>Merry Christmas!</h2>
     <p>Find out if you were naughty or nice</p>
     <button type="button" id="enterPuzzle" hidden>Start puzzle<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
    </div>
    <svg class="postPocket" viewBox="0 0 500 300" aria-hidden="true">
     <path d="M0 0 252 172 500 0V297H0Z" fill="#9a223b"/>
-    <path d="M0 0 252 172 0 293Z" fill="url(#postFront)" opacity=".8"/>
-    <path d="M500 0 248 172 500 294Z" fill="url(#postFront)" opacity=".62"/>
+    <path d="M0 0 252 172 0 293Z" fill="#ad3443" opacity=".8"/>
+    <path d="M500 0 248 172 500 294Z" fill="#ad3443" opacity=".62"/>
     <path d="M0 290 216 139Q250 117 284 139L500 290V300H0Z" fill="#5a102a" opacity=".28"/>
-    <path d="M0 293 217 144Q250 122 283 144L500 293V300H0Z" fill="url(#postFront)"/>
+    <path d="M0 293 217 144Q250 122 283 144L500 293V300H0Z" fill="#ad3443"/>
     <path d="M0 293 217 144Q250 122 283 144L500 293" stroke="#fb8b83" fill="none" opacity=".6" stroke-width="2"/>
-    <g color="#f6c881" opacity=".91">
-     <use href="#postSprig" transform="translate(21 277)"/>
-     <use href="#postSprig" transform="translate(479 277) scale(-1 1)"/>
-    </g>
    </svg>
    <svg class="postScript" viewBox="0 0 310 74" aria-hidden="true">
     <g fill="none" stroke="#fff1ce" stroke-width="3.45" stroke-linecap="round" stroke-linejoin="round">
@@ -668,14 +621,6 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
  <section class="table" aria-label="Puzzle">
   <div id="cards" role="group" aria-label="Christmas list" aria-describedby="how"></div>
  </section>
- <aside>
-  <section class="notebook" aria-label="Clue book">
-   <div class="bookhead"><h2><svg class="ico"><use href="#book"/></svg>Clue book</h2><button id="deskHint" class="hint" aria-controls="cards ledger"><svg class="ico" aria-hidden="true"><use href="#bulb"/></svg>Show hint</button></div>
-   <div class="rule"></div>
-   <div id="ledger"></div>
-   <div class="footnote">Tap a name to see who the clue counts. Tap the text to dim it.</div>
-  </section>
- </aside>
 </div>
 <p id="how" class="sr">Use the open clues to decide who is nice or naughty. All clues are true. Select a revealed portrait or name to briefly highlight its group. Tap clue text or press D to dim or restore it. Press I for an explanation of the wording. On an unknown card press T or B for top or bottom tags, or add Shift to choose a color.</p>
 <div id="toast" hidden aria-hidden="true"><svg class="ico"><use href="#tick"/></svg>Correct!</div>
@@ -1025,25 +970,16 @@ function clearStep(){
 const hintSource=i=>!!aim?.rules.some(r=>r.owner===i);
 const hintTarget=i=>hintLevel===2&&aim?.i===i;
 const dimLabel=i=>dimmed&bit(i)?'Restore clue':'Dim clue';
-function entries(e){
- return e.order.slice().reverse().map(i=>{
-   const v=status(e,i);
-   return '<div class="entry'+(dimmed&bit(i)?' used':'')+(hintSource(i)?' hintSource':'')+'">'+
-     button('<b>'+view(i)+'</b><span class="'+labels[v].toLowerCase()+' ink">'+labels[v]+'</span>','clue-'+i,'rowhead')+
-     '<button class="textlink" title="'+dimLabel(i)+'" data-action="dim-'+i+'" aria-pressed="'+!!(dimmed&bit(i))+'">'+rowText(i)+'</button></div>';
- }).join('');
-}
 function render(){
  const e=facts(),done=e.order.length===20;
  const hintLabel=['Show hint','Show more','Hide hint'][hintLevel];
- for(const x of ['phoneHint','deskHint']){
+ for(const x of ['phoneHint']){
    $(x).hidden=done;
    $(x).setAttribute('aria-label',hintLabel);
    $(x).title=hintLabel;
    $(x).classList.toggle('hintActive',!!hintLevel);
  }
  $('phoneHint').textContent=hintLabel;
- html('deskHint',icon('bulb')+hintLabel);
  $('pause').hidden=done;
  $('result').hidden=$('again').hidden=!done;
  cards.forEach((el,i)=>{
@@ -1063,7 +999,6 @@ function render(){
    if(open)el.querySelector('.cluetext').title=dimLabel(i);
  });
  $('clearTags').disabled=!markers.some(Boolean);
- html('ledger',entries(e));
  updateTime();
  requestAnimationFrame(fitText);
 }
@@ -1212,7 +1147,7 @@ function decide(v){
  }
  const done=moves.length===19;
  if(done)stats.finish();
- render();$('ledger').scrollTop=0;
+ render();
  say('Correct! '+PEOPLE[i]+' is '+labels[v]+'. '+rowText(i));
  if(done)win();
  toast('Correct!');
@@ -1286,7 +1221,7 @@ function menu(){
  const s=stats.read();
  show('Puzzle menu','<div class="menulist">'+
   (s.finished?button(icon('gift')+'Results','win'):button(icon('pauseIcon')+'Pause puzzle','pause'))+
-  timerOption()+button(icon('book')+'Clue book','book')+
+  timerOption()+
   button(icon('question')+'How to play','help')+
   button(icon('arrow')+'Share scenario','share')+
   button(icon('lens')+'Open scenario','import')+
@@ -1301,7 +1236,7 @@ function resetGame(){
  modal.dataset.mode='restart';
  closeModal();moves=[];dimmed=0;
  stats.reset();save();clearStep();clearTags();render();
- $('ledger').scrollTop=0;window.scrollTo(0,0);
+ window.scrollTo(0,0);
  say('Puzzle restarted.');
 }
 function win(details=false){
@@ -1446,8 +1381,7 @@ const cards=PEOPLE.map((name,i)=>{
 $('clearTags').onclick=()=>show('Clear all tags?', '<p>Your answers will stay on the board.</p>'+button('Clear tags','clear-tags','gold')+button('Keep tags','close','reset'));
 $('inspectBtn').onclick=()=>setInspect(!inspecting);
 $('menu').onclick=menu;$('pause').onclick=pause;$('result').onclick=()=>win(true);
-$('phoneHint').onclick=$('deskHint').onclick=hint;
-function clueBook(){show('Clue book','<p>Tap a name to see its group. Tap a clue to dim or restore it.</p><div id="bookrows">'+entries(facts())+'</div>','book')}
+$('phoneHint').onclick=hint;
 document.addEventListener('click',e=>{
  const btn=e.target.closest('button[data-action]');if(!btn)return;
  const [a,key,value]=btn.dataset.action.split('-');
@@ -1455,23 +1389,13 @@ document.addEventListener('click',e=>{
  case 'close':case 'review':case 'resume':closeModal();break;
  case 'help':help();break;
  case 'menu':menu();break;
- case 'book':clueBook();break;
  case 'tag':closeModal();setTag(+key,+value);break;
  case 'clear':
    if(key==='tags'){closeModal();clearTags();say('All tags cleared.')}
    break;
  case 'nice':decide(0);break;
  case 'naughty':decide(1);break;
- case 'clue':case 'group':closeModal();select(+key);break;
- case 'dim':
-   if(inspecting){inspectClue(+key);break}
-   toggleDim(+key);
-   if(modal.open&&modal.dataset.mode==='book'){
-     btn.setAttribute('aria-pressed',String(!!(dimmed&bit(+key))));
-     btn.closest('.entry').classList.toggle('used',!!(dimmed&bit(+key)));
-     btn.title=dimLabel(+key);
-   }
-   break;
+ case 'group':closeModal();select(+key);break;
  case 'inspectdim':closeModal();toggleDim(+key);break;
  case 'cancelinspect':setInspect(false);break;
  case 'explain':proof();break;
