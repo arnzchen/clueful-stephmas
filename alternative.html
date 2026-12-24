@@ -691,7 +691,7 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
 #modalBody:has(.largeTag.top) .dialoghead{padding-inline:20px}
 #modalBody:has(.largeTag.bottom){padding-bottom:30px}
 #modal[data-mode=answer] .dialoghead,.dialoghead:has(+ .largeTag){justify-content:center}
-#modal[data-mode=answer] .dialoghead .clear,#modal[data-mode=inspection] .dialoghead .clear{display:none}
+#modal[data-mode=inspection] .dialoghead .clear{display:none}
 #modal[data-mode=answer] .reset{margin:6px auto 0;min-height:34px;height:auto;padding:5px 18px}
 #modal[data-mode=answer] .reset:last-child{color:var(--muted)}
 
@@ -1516,7 +1516,7 @@ function answerPopup(i){
   (fromHint?'<p class="direction">Use '+nameList(aim.rules.map(r=>PEOPLE[r.owner]+'’s clue'))+'.</p>':'')+
   '<div class="choices">'+choices+'</div>'+
   ((rejected[0]&rejected[1]&bit(i))?'<p class="tryLater">Try again after a new clue.</p>':'')+
-  (fromHint&&aim.i===i?button('Explain this step','explain','reset'):'')+button('Close','close','reset'),'answer');
+  (fromHint&&aim.i===i?button('Explain this step','explain','reset'):''),'answer');
 }
 let toastTimer;
 function clearToast(){
@@ -1639,11 +1639,16 @@ function show(title,body,mode='dialog'){
  cancelGesture();
  lastTap=null;clearToast();stopJiggle();setInspect(false);
  modal.dataset.mode=mode;
- html('modalBody','<div class="dialoghead"><h2 id="modalTitle">'+title+'</h2>'+button(icon('cross'),'close','clear')+'</div>'+body);
+ html('modalBody','<div class="dialoghead"><h2 id="modalTitle">'+title+'</h2>'+(mode==='answer'?'':button(icon('cross'),'close','clear'))+'</div>'+body);
  const exit=$('modalBody').querySelector('.clear');
- exit.setAttribute('aria-label',mode==='paused'?'Resume and close':'Close');
- if(!modal.open)modal.showModal();else exit.focus({preventScroll:true});
- if(mode==='answer'||mode==='inspection')($('modalBody').querySelector('.gold')||$('modalBody').querySelector('.reset')).focus({preventScroll:true});
+ exit?.setAttribute('aria-label',mode==='paused'?'Resume and close':'Close');
+ if(!modal.open)modal.showModal();else exit?.focus({preventScroll:true});
+ if(mode==='answer'){
+   const heading=$('modalTitle');
+   heading.setAttribute('tabindex','-1');
+   heading.focus({preventScroll:true});
+ }
+ if(mode==='inspection')($('modalBody').querySelector('.gold')||$('modalBody').querySelector('.reset')).focus({preventScroll:true});
  if(mode==='paused')$('modalBody').querySelector('[data-action="resume"]').focus({preventScroll:true});
  modal.scrollTop=0;
 }
