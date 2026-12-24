@@ -67,7 +67,7 @@ aside{display:flex;flex-direction:column;gap:13px;min-width:0;min-height:0}
 .rule{height:1px;flex:none;background:#434751}
 .footnote{margin-top:auto;border-top:1px solid #3a3d49;padding:11px 8px;text-align:center;color:#bbc0ce;font:700 13px/1.28 Nunito,sans-serif}
 @media(hover:hover){
- .card:hover{filter:brightness(1.15)}
+ .card:not(.open):hover{filter:brightness(1.15)}
  .help:hover,.hint:hover{filter:brightness(1.19);background:#3e404d}
 }
 
@@ -597,7 +597,7 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
 .light #scenarioError{color:#91213a}
 .light :is(.partial,.idtag){color:var(--muted)}
 @media(hover:hover){
-  .light .card:hover{filter:brightness(.97)}
+  .light .card:not(.open):hover{filter:brightness(.97)}
   .light .menulist button:hover,.light .setting:hover,.light .help:hover,.light .swatch:hover{
     background:#ede6d7;filter:none
   }
@@ -681,7 +681,7 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
 #modal[data-mode=answer] .reset:last-child{color:var(--muted)}
 
 /* Double taps mark references briefly without replacing the hint or the tag. */
-.card .cluetext,.card .clueLine,.card .cluetext b{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
+.card.open,.card .cluetext,.card .clueLine,.card .cluetext b{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
 #cards .card.refGlow::after{
  content:'';position:absolute;inset:0;pointer-events:none;border-radius:6px;
  box-shadow:inset 0 0 0 2px #ffe495ba,inset 0 0 10px #ffd05138;z-index:2
@@ -829,7 +829,7 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
   <div id="cards" role="group" aria-label="Christmas list" aria-describedby="how"></div>
  </section>
 </div>
-<p id="how" class="sr">Use the open clues to decide who is nice or naughty. All clues are true. Select a revealed portrait or name to briefly highlight its group. Tap clue text or press D to dim or restore it. Press I for an explanation of the wording. Tap a clue twice to locate named people and activities. Press T or B to tag either corner on any card. Hold Shift to pick a color.</p>
+<p id="how" class="sr">Use the open clues to decide who is nice or naughty. All clues are true. Tap a revealed card or press D to dim or restore its text. Press I for an explanation of the wording. Tap a clue twice to locate named people and activities. Press T or B to tag either corner on any card. Hold Shift to pick a color.</p>
 <div id="toast" hidden aria-hidden="true"><svg class="ico"><use href="#tick"/></svg>Correct!</div>
 <div id="live" class="sr" role="status" aria-live="polite"></div>
 <dialog id="modal" aria-modal="true" aria-labelledby="modalTitle"><div id="modalBody"></div><div id="modalToast" role="status" hidden></div></dialog>
@@ -1222,7 +1222,7 @@ const references=PUZZLE.rules.map(r=>{
 let lastTap=null,lastBounce=null,jiggling=[],glowing=[],glowTimer;
 function bounceClue(i){
  if(inspecting||modal.open||!(facts().known&bit(i))||PUZZLE.rules[i].nonClue)return;
- showGroup(i,true);
+ showGroup(i);
  lastBounce={i,time:performance.now()};
 }
 function tapClue(i,clicks=0){
@@ -1230,7 +1230,7 @@ function tapClue(i,clicks=0){
  const repeated=lastTap?.i===i&&(time-lastTap.time<380||clicks===2);
  lastTap=repeated?null:{i,time};
  toggleDim(i);
- if(repeated)bounceClue(i);
+ if(repeated)bounceClue(i);else stopJiggle();
 }
 function stopJiggle(){
  clearTimeout(glowTimer);
@@ -1238,12 +1238,12 @@ function stopJiggle(){
  for(const card of glowing)card.classList.remove('refGlow');
  jiggling=[];glowing=[];
 }
-function showGroup(i,wordsOnly=false){
- if(i===19&&!giftsOpen(facts().known)){if(!wordsOnly)inspectClue(i);return}
+function showGroup(i){
+ if(i===19&&!giftsOpen(facts().known))return;
  stopJiggle();
  const rule=PUZZLE.rules[i];
- const spatial=wordsOnly&&!references[i].some(r=>r.name||r.job);
- if(rule.nonClue){inspectClue(i);return}
+ const spatial=!references[i].some(r=>r.name||r.job);
+ if(rule.nonClue)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const names=[];
  const glow={color:'#fff7cc',backgroundColor:'#805213'};
@@ -1258,8 +1258,8 @@ function showGroup(i,wordsOnly=false){
       {...glow,offset:.78,transform:'none'},{}];
  cards.forEach((card,j)=>{
    const ref=references[i][j];
-   const name=ref.name||((!wordsOnly||spatial)&&!!(rule.mask&bit(j)));
-   const job=wordsOnly&&ref.job;
+   const name=ref.name||(spatial&&!!(rule.mask&bit(j)));
+   const job=ref.job;
    if(!name&&!job)return;
    names.push(PEOPLE[j]);
    const mark=selector=>{
@@ -1268,7 +1268,7 @@ function showGroup(i,wordsOnly=false){
    };
    if(name)mark('strong');
    if(job)mark('.job');
-   if(wordsOnly){card.classList.add('refGlow');glowing.push(card)}
+   card.classList.add('refGlow');glowing.push(card);
  });
  if(glowing.length)glowTimer=setTimeout(stopJiggle,1100);
  if(names.length)say(PEOPLE[i]+'’s clue includes '+nameList(names)+'.');
@@ -1484,7 +1484,7 @@ function inspectClue(i){
    (note?'<p class="contextNote">'+note+'</p>':'')+
    button('Close','close','gold'),'inspection');
 }
-function select(i,onText=false,clicks=0){
+function select(i,clicks=0){
  if(modal.open)return;
  const known=!!(facts().known&bit(i));
  if(inspecting){
@@ -1493,7 +1493,7 @@ function select(i,onText=false,clicks=0){
    return;
  }
  stats.start();
- if(known){if(onText)tapClue(i,clicks);else{lastTap=null;showGroup(i)}return}
+ if(known){tapClue(i,clicks);return}
  answerPopup(i);
 }
 function quote(i){
@@ -1725,7 +1725,7 @@ function help(){
  show('How to play','<p>Work out who belongs on Santa’s nice and naughty lists. Everyone tells the truth.</p>'+
   '<p><b>Choose a card.</b> Pick Nice or Naughty only when you can prove it. Each accepted answer reveals a clue. A rejected choice counts as a mistake.</p>'+
   '<p><b>Read a clue.</b> Neighbors include diagonals. Everyone belongs to the activity under their name. Numbers are exact.</p>'+
-  '<p><b>Tap a portrait or name</b> to see its group. Tap clue text to dim or restore it. Tap twice quickly to find named people and activities. Use the magnifying glass and choose a clue to inspect its wording.</p>'+
+  '<p><b>Tap a revealed card</b> to dim or restore its text. Double-tap to briefly highlight the people in its clue. Use the magnifying glass and choose a clue to inspect its wording.</p>'+
   '<p><b>Tags.</b> Tap the top corner to cycle yellow, red, green and clear. Hold and slide up or down for more colors. Hold the lower corner for a second tag. Tags work on revealed cards too. Open the puzzle menu to clear tags. Auto-clear removes just the tags on the card you identify.</p>'+
   '<p><b>Hints.</b> Show hint highlights useful clues in gold. Show more marks everyone identifiable from those clues. Tap the suggested person for an optional explanation. A correct choice clears the hint and makes rejected options available again.</p>'+
   '<p><b>Share scenario.</b> Copy a link to this position, or a code when playing from a file. A local preview link only opens on this device. On another device, paste the link or code into Open scenario in the same game. Notes and mistakes stay private.</p>'+
@@ -1896,35 +1896,32 @@ for(const event of ['blur','pagehide','resize'])window.addEventListener(event,ca
 const cards=PEOPLE.map((name,i)=>{
  const el=document.createElement('button');
  let touch=null,touchTime=-Infinity;
- const onClue=e=>{
-   if(e.target.closest('.cluetext'))return true;
-   // Some browsers retarget events inside buttons to the button itself.
-   if(e.target!==el||!Number.isFinite(e.clientY)||(!e.detail&&e.type==='click'&&!e.clientY))return false;
-   const box=el.querySelector('.cluetext')?.getBoundingClientRect();
-   return !!box&&e.clientY>=box.top&&e.clientY<=box.top+box.height;
- };
+ // All parts of a revealed card share a gesture. Tag buttons are siblings.
  el.addEventListener('pointerdown',e=>{
-   if(e.pointerType==='touch'&&e.isPrimary!==false&&onClue(e)&&!inspecting)
-     touch={id:e.pointerId,x:e.clientX,y:e.clientY};
+   if(e.isPrimary===false)return;
+   touchTime=-Infinity;
+   touch=e.pointerType==='touch'&&!inspecting&&(facts().known&bit(i))
+     ?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
  });
- el.addEventListener('pointercancel',()=>{touch=null});
+ el.addEventListener('pointercancel',()=>{touch=null;lastTap=null});
  el.addEventListener('pointerup',e=>{
    if(!touch||touch.id!==e.pointerId)return;
    const start=touch;touch=null;
    touchTime=performance.now();
-   if(!inspecting&&!modal.open&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<12)select(i,true);
+   if(!inspecting&&!modal.open&&Math.hypot(e.clientX-start.x,e.clientY-start.y)<12)select(i);
+   else lastTap=null;
  });
+ el.addEventListener('keydown',()=>{touchTime=-Infinity;lastTap=null});
  el.addEventListener('click',e=>{
-   // A touch pointerup already handled the gesture. Keep keyboard and mouse
-   // activation independent, including browsers that synthesize a MouseEvent.
-   if(performance.now()-touchTime<650&&(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||e.clientY>0)&&
-      (e.pointerType!=='mouse'||e.sourceCapabilities?.firesTouchEvents))return;
-   select(i,onClue(e),e.detail);
+   // A tap can also dispatch a mouse click with no touch metadata.
+   // Real mouse and keyboard actions reset this guard before clicking.
+   if(performance.now()-touchTime<650)return;
+   select(i,e.detail);
  });
  el.addEventListener('dblclick',e=>{
-   if(!onClue(e)||inspecting||modal.open)return;
+   if(inspecting||modal.open||!(facts().known&bit(i)))return;
    e.preventDefault();
-   if(lastBounce?.i===i&&performance.now()-lastBounce.time<160)return;
+   if(performance.now()-touchTime<650||lastBounce?.i===i&&performance.now()-lastBounce.time<160)return;
    lastTap=null;bounceClue(i);
  });
  mountCard(el,i);return el;
