@@ -126,7 +126,6 @@ dialog p{margin:12px 0}
 .corner.marked{padding:3px 4px;color:#1e2029}
 .corner.marked::before{clip-path:polygon(2% 0,100% 0,100% 98%);background:var(--tag)}
 @media(hover:hover){.corner:hover::before{filter:brightness(1.55)}}
-#clearTags{color:var(--gold);font-size:17px}
 .swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .swatch{display:grid;place-items:center;gap:6px;border-radius:10px;border:1px solid #575868;background:#343541;padding:10px 0;font-size:14px}
 .swatch span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#24222a;font:900 16px system-ui}
@@ -219,7 +218,6 @@ dialog .partial{font-size:12px;color:#d7dae2}
 #cards .hintSource .coord,.entry.hintSource .rowhead{color:var(--gold)}
 .entry.hintSource{box-shadow:inset 3px 0 0 var(--gold);background:#ffcd5410}
 button.hint.hintActive,#phoneHint.hintActive{border-color:var(--gold);color:#30271a;background:var(--gold)}
-#clearTags:disabled{opacity:.34}
 .choices button:disabled{opacity:.36;filter:saturate(.38);box-shadow:none}
 .tryLater{text-align:center;color:var(--muted)}
 dialog a{color:var(--gold);text-underline-offset:3px}
@@ -328,13 +326,12 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
   aside {display:none}
   #phoneHint {display:flex;color:var(--gold)}
   header h1 {font-size:clamp(16px,5.45cqw,26px);white-space:normal}
-  header:has(#clearTags:not([hidden])):has(#pause:not([hidden]) #elapsed:not([hidden])) h1 {font-size:clamp(13px,calc(7.5cqw - 10px),24px)}
   .headActions {gap:2px}
   .headActions .help {width:clamp(32px,9.5cqw,42px);height:40px;font-size:18px}
   #pause:has(#elapsed:not([hidden])) {min-width:42px}
   #elapsed {font-size:12px}
   #pause:has(#elapsed:not([hidden])) .ico {display:none}
-  header:has(#clearTags:not([hidden])) .holly,header:has(#pause:not([hidden]) #elapsed:not([hidden])) .holly {display:none}
+  header:has(#pause:not([hidden]) #elapsed:not([hidden])) .holly {display:none}
   #cards .square {container-type:inline-size}
   #cards .card {aspect-ratio:auto;height:clamp(123cqw,var(--row),159cqw)}
   .card.open strong {line-height:1.03}
@@ -357,7 +354,6 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
   #inspectHelp button {min-height:36px}
   @container (max-width:346px) {
     header .holly {display:none}
-    header:has(#clearTags:not([hidden])) #pause {padding-inline:1px}
   }
 }
 @media (min-width:540px) and (orientation:landscape) and (height < 581px) {
@@ -536,7 +532,7 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
 
 .clueLine{display:block;min-width:0;max-width:100%;text-align:center}
 .cluetext b{color:#ffe7a9;font-weight:800}
-.card.dim.hintSource .cluetext{opacity:1}
+#cards .card.open.dim .cluetext{opacity:.32}
 .card.italic .cluetext{font-style:italic}
 body.arial #puzzlePage,body.arial #puzzlePage *{font-family:Arial,Helvetica,sans-serif!important}
 
@@ -664,17 +660,6 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
  #cards .corner{width:min(26px,calc(var(--row) / 2))}
  .leftTags #cards .card .coord{right:3px}
 }
-#clearPair{display:flex;align-items:center;gap:1px}
-#clearPair .help{position:relative;border:1px solid var(--line);border-radius:6px;width:32px;height:34px;font-size:16px}
-#clearPair button::after{content:"";position:absolute;right:2px;top:2px;border-top:8px solid currentColor;border-left:8px solid transparent}
-#clearPair #clearBottom::after{top:auto;bottom:2px;transform:scaleY(-1)}
-.leftTags #clearPair button::after{right:auto;left:2px;transform:scaleX(-1)}
-.leftTags #clearPair #clearBottom::after{transform:scale(-1,-1)}
-@container (max-width:385px){
- header:has(#clearPair:not([hidden])) h1{font-size:13px;white-space:normal}
- header:has(#clearPair:not([hidden])) .holly{display:none}
- #clearPair .help{width:26px;height:34px;font-size:14px}
-}
 #tagPalette{
   position:fixed;z-index:30;pointer-events:none;background:#22252e;
   width:32px;padding:3px 0;border-radius:17px;box-shadow:0 2px 12px #0007;
@@ -699,7 +684,7 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
 .card .cluetext,.card .clueLine,.card .cluetext b{touch-action:manipulation;-webkit-touch-callout:none;user-select:none}
 #cards .card.refGlow::after{
  content:'';position:absolute;inset:0;pointer-events:none;border-radius:6px;
- box-shadow:inset 0 0 0 2px #ffe495,inset 0 0 16px #ffd05142;z-index:2
+ box-shadow:inset 0 0 0 2px #ffe495ba,inset 0 0 10px #ffd05138;z-index:2
 }
 .light #cards .card.refGlow::after{box-shadow:inset 0 0 0 2px #874510,inset 0 0 14px #c07c163d}
 
@@ -830,8 +815,6 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
 <header>
 <h1><svg class="holly" aria-hidden="true"><use href="#holly"/></svg>Naughty <em>or</em> Nice?</h1>
 <div class="headActions">
- <button id="clearTags" class="help" aria-label="Clear tags" title="Clear tags" disabled><svg class="ico" aria-hidden="true"><use href="#clearTagIcon"/></svg></button>
- <span id="clearPair" hidden><button id="clearTop" class="help" aria-label="Clear top tags" title="Clear top tags"><svg class="ico" aria-hidden="true"><use href="#clearTagIcon"/></svg></button><button id="clearBottom" class="help" aria-label="Clear bottom tags" title="Clear bottom tags"><svg class="ico" aria-hidden="true"><use href="#clearTagIcon"/></svg></button></span>
  <button id="inspectBtn" class="help" aria-label="Inspect" title="Inspect" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#lens"/></svg><span id="inspectLabel">Inspect</span></button>
  <button id="phoneHint" class="help" aria-controls="cards">Show hint</button>
  <button id="pause" class="help" aria-label="Pause puzzle" title="Pause puzzle" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#pauseIcon"/></svg><span id="elapsed" hidden></span></button>
@@ -854,7 +837,7 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
 <script>
 'use strict';
 const PEOPLE=["Aaron","Serena","Kiera","Stephy","Snoopy","Nick","Lauren","Jack","Evan","Miffy","Alice","Daniel","Kristin","Tina","Ian","Bev","Issac","Charles","Ben","Natalie"];
-const PUZZLE={"start":0,"clues":[{"text":"One of my 2 naughty neighbors is a runner.","ids":[1,4,5],"n":2,"extra":[{"ids":[4,5],"n":1}]},{"text":"Row 2 had 1 naughty person.","ids":[4,5,6,7],"n":1},{"text":"There are 2 nice people below me.","ids":[6,10,14,18],"n":2},{"text":"Merry Christmas, my love! ♡","ids":[],"n":0,"nonClue":true},{"text":"There's one naughty person below me.","ids":[8,12,16],"n":1},{"text":"Only one of the skiers is naughty.","ids":[0,2,10],"n":1},{"text":"3 of my non-biker neighbors are naughty.","ids":[1,2,5,7,9,10,11],"n":3,"inspect":"Count the cards touching Lauren, including diagonals. Leave out anyone labeled biker."},{"text":"I have 2 naughty neighbors who aren't bikers.","ids":[2,10,11],"n":2,"inspect":"Count the cards touching Jack, including diagonals. Leave out anyone labeled biker."},{"text":"Exactly one of Kiera and Daniel is naughty.","ids":[2,11],"n":1,"inspect":"One of Kiera and Daniel is nice, and the other is naughty."},{"text":"Serena is one of the 2 naughty potters.","ids":[1,12,16],"n":2,"extra":[{"ids":[1],"n":1}]},{"text":"I have 2 naughty neighbors.","ids":[5,6,7,9,11,13,14,15],"n":2},{"text":"Half of the runners are naughty.","ids":[4,5,13,18],"n":2,"inspect":"Include all four runners, wherever they are. Half means exactly two."},{"text":"There are more naughty people in row 1 than naughty knitters.","ids":[0,1,2,3],"moreThan":[7,8,9,19],"inspect":"Count the naughty people in row 1. Compare to the number of naughty knitters, wherever they are."},{"text":"At least one of Kristin, Stephy and Natalie is nice.","ids":[12,3,19],"maxNaughty":2,"inspect":"One, two or all three of them could be nice."},{"text":"There are more naughty people in row 1 than to my left.","ids":[0,1,2,3],"moreThan":[12,13],"inspect":"Compare the naughty count across the top row with the count to Ian’s left in his own row. Leave out Ian."},{"text":"Issac has fewer naughty neighbors than there are naughty yogis.","ids":[11,14,15],"moreThan":[12,13,17],"inspect":"Count all the yogis. Compare how many are naughty with the number of naughty people touching Issac, including diagonally."},{"text":"At least 2 people in column D are nice.","ids":[3,7,11,15,19],"maxNaughty":3,"inspect":"Count all five people in column D, from D1 to D5. Two or more must be nice."},{"text":"There are more naughty people in my row, excluding me, than naughty skiers.","ids":[16,18,19],"moreThan":[0,2,10],"inspect":"Count the other three people in Charles’s row. Compare how many are naughty with the number of naughty skiers."},{"text":"There are more naughty runners than naughty people to my left.","ids":[4,5,13,18],"moreThan":[16,17],"inspect":"Count the naughty runners, including Ben if he is naughty. There must be more of them than naughty people at A5 and B5, to his left in row 5. A tie doesn’t count."},{"text":"There's only one naughty biker.","ids":[3,6,17],"n":1,"inspect":"Exactly one person among all three bikers is naughty. The other two are nice."}],"jobs":["skier","potter","skier","biker","runner","runner","biker","knitter","knitter","knitter","skier","yogi","potter","runner","yogi","yogi","potter","biker","runner","knitter"]};
+const PUZZLE={"start":0,"clues":[{"text":"One of my 2 naughty neighbors is a runner.","ids":[1,4,5],"n":2,"extra":[{"ids":[4,5],"n":1}]},{"text":"Row 2 has 1 naughty person.","ids":[4,5,6,7],"n":1},{"text":"There are 2 nice people below me.","ids":[6,10,14,18],"n":2},{"text":"Merry Christmas, my love! ♡","ids":[],"n":0,"nonClue":true},{"text":"There's one naughty person below me.","ids":[8,12,16],"n":1},{"text":"Alice is the only naughty skier.","ids":[0,2,10],"n":1,"extra":[{"ids":[10],"n":1}]},{"text":"2 of my neighbors are naughty, not counting bikers or yogis.","ids":[1,2,5,9,10],"n":2,"inspect":"Count Serena, Kiera, Nick, Miffy and Alice."},{"text":"One of my neighbors is a naughty skier.","ids":[2,10],"n":1},{"text":"Exactly one of Kiera and Daniel is naughty.","ids":[2,11],"n":1,"inspect":"One of Kiera and Daniel is nice, and the other is naughty."},{"text":"Serena is one of the 2 naughty potters.","ids":[1,12,16],"n":2,"extra":[{"ids":[1],"n":1}]},{"text":"I have 2 naughty neighbors.","ids":[5,6,7,9,11,13,14,15],"n":2},{"text":"Half of the runners are naughty.","ids":[4,5,13,18],"n":2,"inspect":"Include all four runners, wherever they are. Half means exactly two."},{"text":"There are more naughty people in row 1 than naughty knitters.","ids":[0,1,2,3],"moreThan":[7,8,9,19],"inspect":"Count the naughty people in row 1. Compare to the number of naughty knitters, wherever they are."},{"text":"At least one of Kristin, Stephy and Natalie is nice.","ids":[12,3,19],"maxNaughty":2,"inspect":"One, two or all three of them could be nice."},{"text":"There are more naughty people in row 1 than to my left.","ids":[0,1,2,3],"moreThan":[12,13],"inspect":"Compare the naughty count across the top row with the count to Ian’s left in his own row. Leave out Ian."},{"text":"Issac has fewer naughty neighbors than there are naughty yogis.","ids":[11,14,15],"moreThan":[12,13,17],"inspect":"Count all the yogis. Compare how many are naughty with the number of naughty people touching Issac, including diagonally."},{"text":"At least 2 people in column D are nice.","ids":[3,7,11,15,19],"maxNaughty":3,"inspect":"Count all five people in column D, from D1 to D5. Two or more must be nice."},{"text":"There are more naughty people in my row, excluding me, than naughty skiers.","ids":[16,18,19],"moreThan":[0,2,10],"inspect":"Count the other three people in Charles’s row. Compare how many are naughty with the number of naughty skiers."},{"text":"There are more naughty runners than naughty people to my left.","ids":[4,5,13,18],"moreThan":[16,17],"inspect":"Count the naughty runners, including Ben if he is naughty. There must be more of them than naughty people at A5 and B5, to his left in row 5. A tie doesn’t count."},{"text":"There's only one naughty biker.","ids":[3,6,17],"n":1,"inspect":"Exactly one person among all three bikers is naughty. The other two are nice."}],"jobs":["skier","potter","skier","biker","runner","runner","biker","knitter","knitter","knitter","skier","yogi","potter","runner","yogi","yogi","potter","biker","runner","knitter"]};
 // A rule enters the solver only when its owner's status is proved.
 const bit = i=>1<<i;
 function count(m){let n=0;while(m){m&=m-1;n++}return n}
@@ -956,14 +939,12 @@ const steps=[
   [[1],[0],[],"Snoopy and Nick are the two runners next to Aaron. Exactly one is naughty. Aaron’s other naughty neighbor must be Serena."],
   [[6,7],[0,1],[],"Exactly one of Snoopy and Nick is naughty. That accounts for Serena’s entire count in row 2. Lauren and Jack must both be nice."],
   [[5],[0],[4],"Snoopy is the one naughty runner next to Aaron. Nick, the other runner next to Aaron, must be nice."],
-  [[5,9],[6,7],[1],"Jack counts two naughty people among Kiera, Alice and Daniel. Lauren counts all three too. Serena takes Lauren’s third naughty spot, leaving Nick and Miffy nice."],
+  [[5,9],[6,7],[1],"Jack counts one naughty skier among Kiera and Alice. Lauren counts that skier and Serena. Both her naughty spots are taken, so Nick and Miffy are nice."],
   [[4],[0],[5],"Nick is nice. The one naughty runner next to Aaron must be Snoopy."],
-  [[11],[7],[2],"Kiera is nice. Jack’s two naughty non-biker neighbors must be Alice and Daniel."],
-  [[11],[5,7],[0],"Aaron is nice, so exactly one of the other skiers, Kiera and Alice, is naughty. Jack counts two naughty people among Kiera, Alice and Daniel. Daniel must be the other one."],
+  [[10,2],[5],[],"Nick names Alice as the only naughty skier. Kiera is another skier, so she is nice."],
   [[8],[4,9],[1],"Serena is naughty, so exactly one of Kristin and Issac is naughty. Both are below Snoopy. That uses up Snoopy’s count, leaving Evan nice."],
-  [[10],[7],[2],"Kiera is nice. Jack’s other two non-biker neighbors, Daniel and Alice, must both be naughty."],
-  [[10],[7,8],[],"Jack’s three non-biker neighbors are Kiera, Daniel and Alice. Two are naughty. Evan tells us exactly one of Kiera and Daniel is naughty, so Alice must be the other."],
-  [[2],[5],[10],"Alice is the one naughty skier. Kiera must be nice."],
+  [[11],[8],[2],"Kiera is nice. Evan says one of Kiera and Daniel is naughty, so it must be Daniel."],
+  [[11],[5,8],[],"Alice is the only naughty skier, so Kiera is nice. That makes Daniel naughty by Evan’s clue."],
   [[13,14],[10],[11,15],"Daniel and Bev are Alice’s two naughty neighbors. That makes her other neighbors, including Tina and Ian, nice."],
   [[18],[11],[4,5,13],"Two of the four runners are naughty. Nick and Tina are nice, so Snoopy and Ben must be the naughty pair."],
   [[18],[2],[6,10,14],"Lauren and Ian are the two nice people below Kiera. That leaves Alice and Ben naughty."],
@@ -990,7 +971,34 @@ const labels=['Nice','Naughty'], coord=i=>'ABCD'[i%4]+(1+(i>>2)), face=i=>'<svg 
 const oldKey='aaron.christmas.list.01.tricky',KEY=oldKey+'.stephy';
 let moves=[],active=-1,aim=null,inspecting=false,dimmed=0;
 PUZZLE.rules=rulesFor(PUZZLE);
-function restore(log){return validated(PUZZLE,log)}
+// Some earlier valid saves identified Daniel before Evan. Preserve those
+// boards until restart if their answers cannot be replayed in the new order.
+const former={...PUZZLE,clues:PUZZLE.clues.slice()};
+former.clues.splice(5,3,...[{"text": "Only one of the skiers is naughty.", "ids": [0, 2, 10], "n": 1}, {"text": "3 of my non-biker neighbors are naughty.", "ids": [1, 2, 5, 7, 9, 10, 11], "n": 3, "inspect": "Count the cards touching Lauren, including diagonals. Leave out anyone labeled biker."}, {"text": "I have 2 naughty neighbors who aren't bikers.", "ids": [2, 10, 11], "n": 2, "inspect": "Count the cards touching Jack, including diagonals. Leave out anyone labeled biker."}]);
+former.rules=rulesFor(former);
+const currentRules=PUZZLE.rules,currentSteps=steps.slice();
+function useFormer(){
+ PUZZLE.rules=former.rules;
+ const early=[
+  [[5,9],[6,7],[1],"Jack counts two naughty people among Kiera, Alice and Daniel. Lauren counts all three too. Serena takes Lauren’s third naughty spot, leaving Nick and Miffy nice."],
+  [[4],[0],[5],"Nick is nice. The one naughty runner next to Aaron must be Snoopy."],
+  [[11],[7],[2],"Kiera is nice. Jack’s two naughty non-biker neighbors must be Alice and Daniel."],
+  [[11],[5,7],[0],"Aaron is nice, so exactly one of the other skiers, Kiera and Alice, is naughty. Jack counts two naughty people among Kiera, Alice and Daniel. Daniel must be the other one."],
+  [[8],[4,9],[1],"Serena is naughty, so exactly one of Kristin and Issac is naughty. Both are below Snoopy. That uses up Snoopy’s count, leaving Evan nice."],
+  [[10],[7],[2],"Kiera is nice. Jack’s other two non-biker neighbors, Daniel and Alice, must both be naughty."],
+  [[10],[7,8],[],"Jack’s three non-biker neighbors are Kiera, Daniel and Alice. Two are naughty. Evan tells us exactly one of Kiera and Daniel is naughty, so Alice must be the other."],
+  [[2],[5],[10],"Alice is the one naughty skier. Kiera must be nice."],
+ ].map(([goals,owners,facts,proof])=>({goals,owners,need:[...owners,...facts],proof}));
+ steps.splice(3,steps.findIndex(s=>s.goals[0]===13)-3,...early);
+}
+function restore(log,opening=false){
+ const current=validated(PUZZLE,log);
+ if(!Array.isArray(log)||current.length===log.length||validated(former,log).length!==log.length)return current;
+ const reordered=migrate(log);
+ if(reordered.length===log.length)return reordered;
+ if(opening)useFormer();
+ return log;
+}
 // Old puzzles had a different person at D1. Preserve every deduction
 // supported by the new wording, reordering only as the evidence requires.
 // Never overwrite the original log, and never treat a legacy answer as proof.
@@ -1012,23 +1020,23 @@ function migrate(log){
 // The link contains only accepted moves and, when solved, the date and time.
 // Replay it through the normal validator. A visitor can experiment freely
 // without changing the saved puzzle that lives at the same address.
-function readScenario(input){
+function readScenario(input,opening=false){
  const parts=String(input||'').trim().split('#scenario=');
  if(parts.length>2)return null;
  const token=parts.at(-1);
  const match=/^XMAS1-((?:[A-D][1-5][GN]){0,19})(?:~(\d{1,12})~(\d{4}-\d\d-\d\d)?)?$/.exec(token);
  if(!match)return null;
  const log=(match[1].match(/.../g)||[]).map(([col,row,v])=>[4*(Number(row)-1)+'ABCD'.indexOf(col),Number(v==='N')]);
- if(restore(log).length!==log.length)return null;
+ const restored=restore(log,opening);if(restored.length!==log.length)return null;
  if(match[2]&&log.length!==19)return null;
  if(match[3]){
    const date=new Date(match[3]+'T00:00:00Z');
    if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==match[3])return null;
  }
- return {moves:log,elapsed:Number(match[2]||0),solvedOn:match[3]||null};
+ return {moves:restored,elapsed:Number(match[2]||0),solvedOn:match[3]||null};
 }
 const fragment=globalThis.location?.hash||'';
-const shared=fragment.startsWith('#scenario=')?(readScenario(fragment)||{invalid:true,moves:[],elapsed:0,solvedOn:null}):null;
+const shared=fragment.startsWith('#scenario=')?(readScenario(fragment,true)||{invalid:true,moves:[],elapsed:0,solvedOn:null}):null;
 window.addEventListener('hashchange',()=>{
  if(location.hash!==fragment&&(shared||location.hash.startsWith('#scenario=')))location.reload();
 });
@@ -1045,7 +1053,7 @@ function currentBoard(){
 if(shared)moves=shared.moves.slice();
 else try{
  const current=savedBoard=localStorage.getItem(KEY);
- if(current!==null)moves=restore(JSON.parse(current));
+ if(current!==null)moves=restore(JSON.parse(current),true);
  else if(localStorage.getItem(oldKey)!==null){
    moves=migrate(JSON.parse(localStorage.getItem(oldKey)));
    const board=evidence(PUZZLE,moves).known;
@@ -1227,13 +1235,14 @@ function clueWords(i){
 }
 // Match whole words in the displayed sentence. A job and a proper name may
 // both point to the same card. Spatial count masks are for portrait taps only.
-const references=PUZZLE.rules.map(r=>{
+const buildReferences=()=>PUZZLE.rules.map(r=>{
  const words=new Set((r.text.match(keywords)||[]).map(w=>w.toLowerCase()));
  return PEOPLE.map((person,j)=>({
    name:words.has(person.toLowerCase()),
    job:words.has(jobs[j])||words.has(jobs[j]+'s')
  }));
 });
+let references=buildReferences();
 let lastTap=null,lastBounce=null,jiggling=[],glowing=[],glowTimer;
 function bounceClue(i){
  if(inspecting||modal.open||!(facts().known&bit(i))||PUZZLE.rules[i].nonClue)return;
@@ -1256,6 +1265,7 @@ function stopJiggle(){
 function showGroup(i,wordsOnly=false){
  stopJiggle();
  const rule=PUZZLE.rules[i];
+ const spatial=wordsOnly&&!references[i].some(r=>r.name||r.job);
  if(rule.nonClue){inspectClue(i);return}
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const names=[];
@@ -1271,7 +1281,7 @@ function showGroup(i,wordsOnly=false){
       {...glow,offset:.78,transform:'none'},{}];
  cards.forEach((card,j)=>{
    const ref=references[i][j];
-   const name=ref.name||(!wordsOnly&&!!(rule.mask&bit(j)));
+   const name=ref.name||((!wordsOnly||spatial)&&!!(rule.mask&bit(j)));
    const job=wordsOnly&&ref.job;
    if(!name&&!job)return;
    names.push(PEOPLE[j]);
@@ -1411,7 +1421,7 @@ function render(){
    }
    if(open)el.querySelector('.cluetext').title=dimLabel(i);
  });
- tagButtons();
+ 
  updateTime();
  requestAnimationFrame(fitText);
 }
@@ -1470,7 +1480,11 @@ function toggleDim(i){
  if(inspecting||!(facts().known&bit(i)))return;
  stats.start();
  dimmed^=bit(i);
- saveNotes();render();
+ const card=cards[i];
+ card.classList.toggle('dim',!!(dimmed&bit(i)));
+ card.querySelector('.cluetext').title=dimLabel(i);
+ card.setAttribute('aria-label',coord(i)+' '+PEOPLE[i]+', '+jobs[i]+', '+labels[status(facts(),i)]+'. '+rowText(i)+(dimmed&bit(i)?' Dimmed.':''));
+ saveNotes();
  say(PEOPLE[i]+'’s clue '+(dimmed&bit(i)?'dimmed.':'restored.'));
 }
 function contextualNote(i){
@@ -1679,7 +1693,7 @@ function menu(){
  const s=stats.read();
  show('Puzzle menu','<div class="menulist">'+
   (s.finished?button(icon('gift')+'Results','win'):button(icon('pauseIcon')+'Pause puzzle','pause'))+
-  button(icon('prefsIcon')+'Settings','settings')+timerOption()+
+  tagMenuItems()+button(icon('prefsIcon')+'Settings','settings')+timerOption()+
   button(icon('question')+'How to play','help')+
   button(icon('arrow')+'Share scenario','share')+
   button(icon('lens')+'Open scenario','import')+
@@ -1694,6 +1708,9 @@ function resetGame(){
  if(!currentBoard())return;
  modal.dataset.mode='restart';
  closeModal();moves=[];dimmed=0;historyGrid=cleanGrid();
+ if(PUZZLE.rules===former.rules){
+   PUZZLE.rules=currentRules;steps.splice(0,steps.length,...currentSteps);references=buildReferences();
+ }
  stats.reset();save();clearStep();clearTags();render();
  window.scrollTo(0,0);
  say('Puzzle restarted.');
@@ -1731,7 +1748,7 @@ function help(){
   '<p><b>Choose a card.</b> Pick Nice or Naughty only when you can prove it. Each accepted answer reveals a clue. A rejected choice counts as a mistake.</p>'+
   '<p><b>Read a clue.</b> Neighbors include diagonals. Everyone belongs to the activity under their name. Numbers are exact.</p>'+
   '<p><b>Tap a portrait or name</b> to see its group. Tap clue text to dim or restore it. Tap twice quickly to find named people and activities. Use the magnifying glass and choose a clue to inspect its wording.</p>'+
-  '<p><b>Tags.</b> Tap the top corner to cycle yellow, red, green and clear. Hold and slide up or down for more colors. Hold the lower corner for a second tag. Tags work on revealed cards too. Auto-clear removes just the tags on the card you identify.</p>'+
+  '<p><b>Tags.</b> Tap the top corner to cycle yellow, red, green and clear. Hold and slide up or down for more colors. Hold the lower corner for a second tag. Tags work on revealed cards too. Open the puzzle menu to clear tags. Auto-clear removes just the tags on the card you identify.</p>'+
   '<p><b>Hints.</b> Show hint highlights useful clues in gold. Show more marks everyone identifiable from those clues. Tap the suggested person for an optional explanation. A correct choice clears the hint and makes rejected options available again.</p>'+
   '<p><b>Share scenario.</b> Copy a link to this position, or a code when playing from a file. A local preview link only opens on this device. On another device, paste the link or code into Open scenario in the same game. Notes and mistakes stay private.</p>'+
   '<p><b>Time.</b> The clock starts with your first move or clue interaction. It stops when paused or when you leave the tab. Turn on Show timer in the menu to see it.</p>'+
@@ -1770,17 +1787,17 @@ function updateTag(k){
  el.className='corner '+(k%2?'bottom':'top')+(value?' marked':'');
  el.style.setProperty('--tag',color);
 }
-function tagButtons(){
- const bottom=markers.some((v,k)=>k%2&&v);
- $('clearTags').hidden=bottom;
- $('clearTags').disabled=!markers.some(Boolean);
- $('clearPair').hidden=!bottom;
- $('clearTop').disabled=!markers.some((v,k)=>!(k%2)&&v);
+function tagMenuItems(){
+ const top=markers.some((v,k)=>k%2===0&&v);
+ const bottom=markers.some((v,k)=>k%2===1&&v);
+ const item=(label,side)=>button(icon('clearTagIcon')+label,'clearMarks-'+side);
+ if(!bottom)return top?item('Clear tags','all'):'';
+ return (top?item('Clear top tags','top'):'')+item('Clear bottom tags','bottom');
 }
 function setTag(k,value){
  if(!tagControls[k]||!Number.isInteger(value)||!colors[value]||inspecting||modal.open)return;
  stats.start();
- lastTap=null;markers[k]=value;updateTag(k);tagButtons();saveTags();
+ lastTap=null;markers[k]=value;updateTag(k);saveTags();
  if(k%2)requestAnimationFrame(fitText);
  say(PEOPLE[k>>1]+', tag '+(value?colors[value][0].toLowerCase():'removed')+'.');
 }
@@ -1790,7 +1807,7 @@ function clearTags(side=-1){
  markers.forEach((v,k)=>{
    if(v&&(side<0||k%2===side)){markers[k]=0;updateTag(k)}
  });
- tagButtons();saveTags();requestAnimationFrame(fitText);
+ saveTags();requestAnimationFrame(fitText);
 }
 function tagTriangles(i){
  return [2*i,2*i+1].map(k=>{
@@ -1901,7 +1918,13 @@ for(const event of ['blur','pagehide','resize'])window.addEventListener(event,ca
 const cards=PEOPLE.map((name,i)=>{
  const el=document.createElement('button');
  let touch=null,touchTime=-Infinity;
- const onClue=e=>!!e.target.closest('.cluetext');
+ const onClue=e=>{
+   if(e.target.closest('.cluetext'))return true;
+   // Some browsers retarget events inside buttons to the button itself.
+   if(e.target!==el||!Number.isFinite(e.clientY)||(!e.detail&&e.type==='click'&&!e.clientY))return false;
+   const box=el.querySelector('.cluetext')?.getBoundingClientRect();
+   return !!box&&e.clientY>=box.top&&e.clientY<=box.top+box.height;
+ };
  el.addEventListener('pointerdown',e=>{
    if(e.pointerType==='touch'&&e.isPrimary!==false&&onClue(e)&&!inspecting)
      touch={id:e.pointerId,x:e.clientX,y:e.clientY};
@@ -1916,7 +1939,8 @@ const cards=PEOPLE.map((name,i)=>{
  el.addEventListener('click',e=>{
    // A touch pointerup already handled the gesture. Keep keyboard and mouse
    // activation independent, including browsers that synthesize a MouseEvent.
-   if(e.detail&&performance.now()-touchTime<650&&e.pointerType!=='mouse')return;
+   if(performance.now()-touchTime<650&&(e.detail||e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents||e.clientY>0)&&
+      (e.pointerType!=='mouse'||e.sourceCapabilities?.firesTouchEvents))return;
    select(i,onClue(e),e.detail);
  });
  el.addEventListener('dblclick',e=>{
@@ -1927,9 +1951,6 @@ const cards=PEOPLE.map((name,i)=>{
  });
  mountCard(el,i);return el;
 });
-$('clearTags').onclick=()=>{clearTags();say('Tags cleared.')};
-$('clearTop').onclick=()=>{clearTags(0);say('Top tags cleared.')};
-$('clearBottom').onclick=()=>{clearTags(1);say('Bottom tags cleared.')};
 $('inspectBtn').onclick=()=>setInspect(!inspecting);
 $('menu').onclick=menu;$('pause').onclick=pause;$('result').onclick=()=>win(true);
 $('phoneHint').onclick=hint;
@@ -1941,6 +1962,7 @@ document.addEventListener('click',e=>{
  case 'help':help();break;
  case 'menu':menu();break;
  case 'settings':settings();break;
+ case 'clearMarks':closeModal();clearTags(key==='top'?0:key==='bottom'?1:-1);say('Tags cleared.');break;
  case 'tag':closeModal();setTag(+key,+value);break;
  case 'reload':location.reload();break;
  case 'nice':decide(0);break;
