@@ -480,13 +480,11 @@ dialog[data-mode=inspection] .dialoghead{margin-bottom:0}
 #continueGift{display:flex;gap:10px;min-height:46px;align-items:center;justify-content:center;border-radius:28px;min-width:156px;padding:11px 21px;font:800 16px/1 Nunito,sans-serif;color:#fffae8;background:#1b5041;box-shadow:0 3px 8px #123d3022;transition:opacity .18s}
 #continueGift:disabled{opacity:.6}
 #continueGift:focus-visible{outline-color:#962e3c}
-#wordHint{font:700 12px/1.4 Nunito,sans-serif;display:block;color:#726047;margin:16px auto 0;text-wrap:balance}
 @media(max-height:490px){
  #questionCard{padding-block:18px}
  #questionCard .askHolly{display:none}
  #questionCard label{font-size:25px}
  #favorite{margin:9px 0 14px}
- #wordHint{margin-top:9px}
 }
 
 #giftIntro:has(#questionCard[hidden]) .postSky{opacity:.22;animation:none}
@@ -781,9 +779,8 @@ body:is(.light,.alternative,.grayscale) .card.open :is(.stamp,.coord,.job,.cluet
    <g color="#b68b45"><use href="#postStar" transform="translate(69 21) scale(.53)"/><use href="#postStar" transform="translate(141 21) scale(.53)"/></g>
   </svg>
   <label for="favorite">What is your favorite thing about Aaron?</label>
-  <input id="favorite" type="text" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="sentences" enterkeyhint="go" placeholder="Where do I even start…" aria-describedby="wordHint">
+  <input id="favorite" type="text" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="sentences" enterkeyhint="go" placeholder="Where do I even start…">
   <button type="button" id="continueGift" disabled>Continue <svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button>
-  <small id="wordHint">One word is enough.</small>
  </div>
  <div class="postStage" id="mailStage" hidden>
   <div class="postMail">
