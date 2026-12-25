@@ -1052,7 +1052,9 @@ function save(){
 const facts=()=>evidence(PUZZLE,moves), modal=$('modal');
 const html=(id,s)=>$(id).innerHTML=s;
 const status=(e,i)=>e.known&bit(i)?(e.bad&bit(i)?1:0):-1;
-const rowText=(i)=>i===19&&!giftsOpen(facts().known)?"Open Evan, Daniel and Issac’s notes for my clue.":PUZZLE.rules[i].text;
+const shortTina=e=>status(e,8)===0;
+const rowText=(i,e=facts())=>i===13&&shortTina(e)?'At least one of Kristin, Stephy and Natalie is nice.':
+ i===19&&!giftsOpen(e.known)?"Open Evan, Daniel and Issac’s notes for my clue.":PUZZLE.rules[i].text;
 const nameList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
 const say=s=>$('live').textContent=s;
 // Persist elapsed play time only. A closed tab, a hidden page or a manual
@@ -1212,13 +1214,13 @@ function clueWords(i){
 }
 // Match whole words in the displayed sentence. A job and a proper name may
 // both point to the same card. Spatial count masks are for portrait taps only.
-const references=PUZZLE.rules.map(r=>{
- const words=new Set((r.text.match(keywords)||[]).map(w=>w.toLowerCase()));
+function clueReferences(i){
+ const words=new Set((rowText(i).match(keywords)||[]).map(w=>w.toLowerCase()));
  return PEOPLE.map((person,j)=>({
    name:words.has(person.toLowerCase()),
    job:words.has(jobs[j])||words.has(jobs[j]+'s')
  }));
-});
+}
 let lastTap=null,lastBounce=null,jiggling=[],glowing=[],glowTimer;
 function bounceClue(i){
  if(inspecting||modal.open||!(facts().known&bit(i))||PUZZLE.rules[i].nonClue)return;
@@ -1242,7 +1244,8 @@ function showGroup(i){
  if(i===19&&!giftsOpen(facts().known))return;
  stopJiggle();
  const rule=PUZZLE.rules[i];
- const spatial=!references[i].some(r=>r.name||r.job);
+ const refs=clueReferences(i);
+ const spatial=!refs.some(r=>r.name||r.job);
  if(rule.nonClue)return;
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const names=[];
@@ -1257,7 +1260,7 @@ function showGroup(i){
       {...glow,offset:.52,transform:'none'},
       {...glow,offset:.78,transform:'none'},{}];
  cards.forEach((card,j)=>{
-   const ref=references[i][j];
+   const ref=refs[j];
    const name=ref.name||(spatial&&!!(rule.mask&bit(j)));
    const job=ref.job;
    if(!name&&!job)return;
@@ -1389,8 +1392,9 @@ function render(){
      (source?' hintSource':target?' hintTarget':'');
    el.setAttribute('aria-label',coord(i)+' '+PEOPLE[i]+', '+jobs[i]+(open?', '+labels[v]+'. '+rowText(i)+(dim?' Dimmed.':''):', unknown')+
      (source?' Highlighted clue.':target?' Identifiable now.':''));
-   if(el.dataset.state!==String(v)||i===19&&open&&el.dataset.gifts!==String(giftsOpen(e.known))){
-     if(i===19)el.dataset.gifts=String(giftsOpen(e.known));
+   const displayed=open?rowText(i,e):'';
+   if(el.dataset.state!==String(v)||el.dataset.clue!==displayed){
+     el.dataset.clue=displayed;
      el.dataset.state=String(v);
 
      if(open)el.removeAttribute('aria-haspopup');else el.setAttribute('aria-haspopup','dialog');
@@ -1466,6 +1470,7 @@ function toggleDim(i){
  say(PEOPLE[i]+'’s clue '+(dimmed&bit(i)?'dimmed.':'restored.'));
 }
 function contextualNote(i){
+ if(i===13&&shortTina(facts()))return 'One, two or all three of them could be nice.';
  if(i===19&&!giftsOpen(facts().known))return 'Find the heart notes from Evan, Daniel and Issac. Each note opens when you identify its writer.';
  if(gifts.includes(i))return giftsOpen(facts().known)?'All three notes are open. Identify Natalie to read the last clue.':'Heart note '+gifts.filter(j=>facts().known&bit(j)).length+' of 3. All three unlock Natalie’s clue.';
  const r=PUZZLE.rules[i];
